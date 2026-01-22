@@ -6,6 +6,72 @@ A production-grade internal application for B2B travel platforms to manage credi
 
 This system is built for TBO-like travel platforms where agencies book high-value flights and hotels using credit. It continuously evaluates agency trust, dynamically manages credit exposure, and provides explainable decisions to prevent losses while enabling safe growth.
 
+## Getting Started
+
+Follow these steps to set up and run the application locally.
+
+### Prerequisites
+
+- **Node.js**: v18+ (for frontend)
+- **Python**: 3.8+ (for backend)
+- **MongoDB**: Must be installed and running locally on port 27017
+
+### Installation
+
+#### 1. Backend Setup
+
+Open a terminal in the root directory and navigate to the backend:
+
+```bash
+cd backend
+```
+
+Install Python dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Generate synthetic data (required for first run):
+
+```bash
+python generate_data.py
+```
+
+#### 2. Frontend Setup
+
+Open a new terminal in the root directory and navigate to the frontend:
+
+```bash
+cd frontend
+```
+
+Install Javascript dependencies:
+
+```bash
+npm install --legacy-peer-deps
+```
+
+### Running the Application
+
+You need to run both the backend and frontend simultaneously in separate terminal windows.
+
+**Step 1: Start the Backend**
+
+```bash
+# From backend/ directory
+uvicorn server:app --reload
+```
+The API will be available at `http://localhost:8000`.
+
+**Step 2: Start the Frontend**
+
+```bash
+# From frontend/ directory
+npm start
+```
+The dashboard will open at `http://localhost:3000`.
+
 ## System Architecture
 
 ```
@@ -31,15 +97,11 @@ backend/
 │   ├── velocity.py        # Booking velocity detection
 │   ├── credit_util.py     # Credit utilization monitoring
 │   ├── cancellation.py    # Cancellation pattern analysis
+│   └── anomaly.py         # Device & geo anomaly detection
+├── engine/
+│   ├── trust_engine.py    # Trust evolution logic
 │   ├── decision_engine.py # Credit decision logic
-│   ├── investigator.py    # Agentic risk investigation
 │   └── explainability.py  # Decision reasoning
-├── signals/
-│   ├── velocity.py        # Booking velocity detection
-│   ├── credit_util.py     # Credit utilization monitoring
-│   ├── cancellation.py    # Cancellation pattern analysis
-│   ├── anomaly.py         # Device & geo anomaly detection
-│   └── network.py         # Graph-based contagion risk
 └── api/
     ├── events.py          # Booking event processing
     ├── agencies.py        # Agency management
@@ -55,10 +117,7 @@ The system evaluates four key risk signals:
 - **Booking Velocity**: Detects abnormal booking frequency and value spikes
 - **Credit Utilization**: Monitors credit usage patterns and exposure
 - **Cancellation Patterns**: Analyzes cancellation and dispute rates
-- **Cancellation Patterns**: Analyzes cancellation and dispute rates
 - **Anomaly Detection**: Identifies device and geo inconsistencies
-- **Network Contagion**: Detects fraud rings via shared device graphs
-
 
 Each signal returns:
 - Risk score (0-100)
@@ -81,22 +140,7 @@ Trust score (0-100) evolves based on:
 - Penalizes volatility
 - Enables recovery
 
-- Enables recovery
-
-### 3. Network Graph Analysis
-Detects risk contagion across the ecosystem:
-- Tracks device/IP fingerprints across all agencies
-- Flags "Network Fraud" if an agency shares devices with a known bad actor
-- Implements "Guilt by Association" logic (e.g., if Agency A is frozen, Agency B using the same device inherits risk)
-
-### 4. Agentic Risk Investigator
-An autonomous agent that investigates ambiguous "Review" or "Monitor" decisions:
-- **Context Awareness**: Checks agency tenure and loyalty
-- **Seasonality Logic**: Forgives velocity spikes during holidays
-- **Override Capability**: Can autonomously upgrade decisions (e.g., Review → Monitor) based on mitigating factors
-- **Human-like Reasoning**: Generates an investigation log explaining why a risk was excused
-
-### 5. Decision Engine
+### 3. Decision Engine
 
 Makes one of five decisions based on trust and exposure:
 
@@ -119,8 +163,6 @@ Every decision provides:
 - **Why trust changed**: Clear reasoning for score adjustment
 - **Top contributing signals**: Risk signals ranked by impact
 - **Confidence level**: Very High, High, Moderate, Low
-- **Confidence level**: Very High, High, Moderate, Low
-- **Investigation Log**: Notes from the Agentic Investigator (if triggered)
 - **Corrective actions**: Specific next steps (up to 5)
 
 All outputs are deterministic and fully traceable.
@@ -249,12 +291,9 @@ python generate_data.py
 ✅ **Trust Evolution Over Time**: Stateful, time-aware with decay and recovery  
 ✅ **Adaptive Decision-Making**: Five decision types that adjust dynamically  
 ✅ **Reduced Manual Intervention**: Automated decisions with clear thresholds  
-✅ **Explainability & Realism**: Every decision fully explained with investigation logs
-✅ **Agentic Workflows**: Autonomous investigator resolves edge cases & creates context
+✅ **Explainability & Realism**: Every decision fully explained  
 ✅ **Production-Grade Quality**: Modular structure and clean separation  
 
 ---
 
 **Built for production. Designed for scale. Optimized for trust.**
-# Fraud-Prevention-Credit-Risk-Management-System
-# Fraud-Prevention-Credit-Risk-Management-System

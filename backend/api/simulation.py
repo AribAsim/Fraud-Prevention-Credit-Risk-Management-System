@@ -12,7 +12,7 @@ import os
 
 # Add parent directory to path for db import
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from server import db
+from database import db
 
 router = APIRouter(prefix="/simulate", tags=["simulation"])
 

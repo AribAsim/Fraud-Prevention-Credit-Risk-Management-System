@@ -6,7 +6,6 @@ from signals.velocity import VelocitySignal
 from signals.credit_util import CreditUtilizationSignal
 from signals.cancellation import CancellationSignal
 from signals.anomaly import AnomalySignal
-from signals.network import NetworkSignal
 import math
 
 class TrustEngine:
@@ -39,33 +38,19 @@ class TrustEngine:
         cancellation_signal = CancellationSignal.calculate(bookings)
         anomaly_signal = AnomalySignal.calculate(bookings)
         
-        # 5. Network/Graph Analysis
-        # Identify the latest booking to check its specific network connections
-        latest_booking = bookings[-1] if bookings else None
-        
-        if latest_booking:
-            # Update graph with latest knowledge (learning)
-            NetworkSignal.update_graph(latest_booking, base_trust)
-            # Check for contagion
-            network_signal = NetworkSignal.calculate(latest_booking, agency.id)
-        else:
-            network_signal = {"risk_score": 0.0, "details": "No activity"}
-        
         # Aggregate risk scores
         signals = {
             "velocity": velocity_signal,
             "credit_utilization": credit_signal,
             "cancellation": cancellation_signal,
-            "anomaly": anomaly_signal,
-            "network": network_signal
+            "anomaly": anomaly_signal
         }
         
         total_risk = (
             velocity_signal["risk_score"] +
             credit_signal["risk_score"] +
             cancellation_signal["risk_score"] +
-            anomaly_signal["risk_score"] +
-            network_signal["risk_score"]
+            anomaly_signal["risk_score"]
         )
         
         # Calculate trust adjustment

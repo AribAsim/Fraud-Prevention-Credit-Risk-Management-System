@@ -38,8 +38,7 @@ class ExplainabilityEngine:
             "signal_breakdown": signal_contributions,
             "corrective_actions": corrective_actions,
             "trust_score": decision["trust_score"],
-            "credit_utilization": decision["credit_utilization"],
-            "investigation_log": decision.get("investigation_log", [])
+            "credit_utilization": decision["credit_utilization"]
         }
     
     @staticmethod

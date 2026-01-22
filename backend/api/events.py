@@ -7,14 +7,13 @@ from models.agency import Agency
 from models.trust import TrustScoreHistory
 from engine.trust_engine import TrustEngine
 from engine.decision_engine import DecisionEngine
-from engine.investigator import RiskInvestigator
 from engine.explainability import ExplainabilityEngine
 import sys
 import os
 
 # Add parent directory to path for db import
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from server import db
+from database import db
 
 router = APIRouter(prefix="/events", tags=["events"])
 
@@ -118,14 +117,6 @@ async def create_booking_event(event: BookingEvent):
         credit_used=agency.credit_used,
         signals=trust_result["signals"],
         booking_amount=event.amount
-    )
-    
-    # Risk Investigator Review
-    # If the decision is ambiguous (Monitor/Review), the Investigator Agent simulates deep context analysis
-    decision_result = RiskInvestigator.investigate(
-        initial_decision=decision_result,
-        agency_profile=agency,
-        latest_booking=booking
     )
     
     # Get explanation
